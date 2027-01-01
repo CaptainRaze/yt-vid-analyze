@@ -3,8 +3,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![FFmpeg](https://img.shields.io/badge/FFmpeg-Required-007808.svg?logo=ffmpeg&logoColor=white)](https://ffmpeg.org/)
-[![Agents](https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-7c3aed.svg)](https://captainraze.github.io/youtube-frame-analyzer-skill/)
-[![GitHub stars](https://img.shields.io/github/stars/CaptainRaze/youtube-frame-analyzer-skill?style=social)](https://github.com/CaptainRaze/youtube-frame-analyzer-skill/stargazers)
+[![Agents](https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-7c3aed.svg)](https://captainraze.github.io/yt-vid-analyze/)
+[![GitHub stars](https://img.shields.io/github/stars/CaptainRaze/yt-vid-analyze?style=social)](https://github.com/CaptainRaze/yt-vid-analyze/stargazers)
 
 An open-source **AI agent skill** for **Claude Code**, **OpenAI Codex**, and **Google Antigravity** that analyzes **any YouTube video, YouTube Short, or local `.mp4` frame by frame — from the opening hook to the final frame and loop**.
 
@@ -13,7 +13,7 @@ Instead of relying on transcripts alone or blowing up your context window with t
 1. **Why is this video good?** (Hook psychology, pacing rhythm, visual craft, storytelling, audio energy, Shorts loop mechanics)
 2. **How can you get more views?** (Exact timestamped cuts, 3 rewritten hook variants, safe-zone & caption fixes, packaging upgrades, and a single-variable A/B test)
 
-🌐 **Live Guide & Documentation:** [captainraze.github.io/youtube-frame-analyzer-skill](https://captainraze.github.io/youtube-frame-analyzer-skill/)
+🌐 **Live Guide & Documentation:** [captainraze.github.io/yt-vid-analyze](https://captainraze.github.io/yt-vid-analyze/)
 
 ![YouTube Frame-by-Frame Analyzer Pipeline](./docs/architecture.svg)
 
@@ -21,7 +21,7 @@ Instead of relying on transcripts alone or blowing up your context window with t
 
 ## Why Use This Instead of Dumping Raw Frames?
 
-| Approach | Typical Failure | How `youtube-frame-analyzer-skill` Solves It |
+| Approach | Typical Failure | How `yt-vid-analyze` Solves It |
 | :--- | :--- | :--- |
 | **Transcript-only AI analysis** | Misses visual hooks, bad lighting, UI overlap, B-roll rhythm, and Shorts loop cuts | Extracts labeled visual frames paired directly with the spoken transcript in `timeline.md` |
 | **Uniform 1 FPS screenshots** | Misses rapid 0–3s hook cuts while wasting tokens on static segments | **Adaptive sampling**: dense hook (`2 fps` Shorts / `1 fps` long-form), every detected hard cut, periodic body beats, and dense outro |
@@ -61,16 +61,16 @@ Clone directly into your agent's skill directory (`SKILL.md`, `scripts/`, and `r
 
 | AI Agent | Global Skill Directory | Command |
 | :--- | :--- | :--- |
-| **Claude Code** | `~/.claude/skills/youtube-frame-analyzer` | `git clone https://github.com/CaptainRaze/youtube-frame-analyzer-skill ~/.claude/skills/youtube-frame-analyzer` |
-| **OpenAI Codex** | `~/.codex/skills/youtube-frame-analyzer` | `git clone https://github.com/CaptainRaze/youtube-frame-analyzer-skill ~/.codex/skills/youtube-frame-analyzer` |
-| **Google Antigravity** | `~/.gemini/config/skills/youtube-frame-analyzer` | `git clone https://github.com/CaptainRaze/youtube-frame-analyzer-skill ~/.gemini/config/skills/youtube-frame-analyzer` |
-| **Universal (`.agents`)** | `~/.agents/skills/youtube-frame-analyzer` | `git clone https://github.com/CaptainRaze/youtube-frame-analyzer-skill ~/.agents/skills/youtube-frame-analyzer` |
+| **Claude Code** | `~/.claude/skills/youtube-frame-analyzer` | `git clone https://github.com/CaptainRaze/yt-vid-analyze ~/.claude/skills/youtube-frame-analyzer` |
+| **OpenAI Codex** | `~/.codex/skills/youtube-frame-analyzer` | `git clone https://github.com/CaptainRaze/yt-vid-analyze ~/.codex/skills/youtube-frame-analyzer` |
+| **Google Antigravity** | `~/.gemini/config/skills/youtube-frame-analyzer` | `git clone https://github.com/CaptainRaze/yt-vid-analyze ~/.gemini/config/skills/youtube-frame-analyzer` |
+| **Universal (`.agents`)** | `~/.agents/skills/youtube-frame-analyzer` | `git clone https://github.com/CaptainRaze/yt-vid-analyze ~/.agents/skills/youtube-frame-analyzer` |
 
 #### Windows PowerShell One-Liner (Install Globally for All 3 Agents)
 
 ```powershell
-$tmp = "$env:TEMP\youtube-frame-analyzer-skill"
-git clone https://github.com/CaptainRaze/youtube-frame-analyzer-skill $tmp
+$tmp = "$env:TEMP\yt-vid-analyze"
+git clone https://github.com/CaptainRaze/yt-vid-analyze $tmp
 foreach ($dest in @(
   "$env:USERPROFILE\.agents\skills\youtube-frame-analyzer",
   "$env:USERPROFILE\.claude\skills\youtube-frame-analyzer",
@@ -120,7 +120,7 @@ uv run scripts/extract_range.py "./video_analysis/demo/source.mp4" --start 0:00 
 ## Repository Structure
 
 ```text
-youtube-frame-analyzer-skill/
+yt-vid-analyze/
 ├── SKILL.md                         # Cross-agent skill instructions (Claude Code, Codex, Antigravity)
 ├── scripts/
 │   ├── prepare_video.py             # Ingestion, metrics, adaptive frame sampling & contact sheets
@@ -142,7 +142,7 @@ youtube-frame-analyzer-skill/
 ## Frequently Asked Questions (FAQ)
 
 ### Can AI analyze YouTube Shorts frame by frame?
-Yes. `youtube-frame-analyzer-skill` detects vertical Shorts automatically, samples the opening 0–5s hook densely (`2 fps` default), captures every hard cut and ending frame, builds a side-by-side `END → START` loop check strip, and supports `--every-frame` zooming for exact frame-by-frame inspection of any moment.
+Yes. `yt-vid-analyze` detects vertical Shorts automatically, samples the opening 0–5s hook densely (`2 fps` default), captures every hard cut and ending frame, builds a side-by-side `END → START` loop check strip, and supports `--every-frame` zooming for exact frame-by-frame inspection of any moment.
 
 ### Does this work with Claude Code, OpenAI Codex, and Google Antigravity?
 Yes. It follows the open `SKILL.md` Agent Skills layout with zero vendor lock-in. Any multimodal coding agent that can run shell commands and read local image files can execute the full workflow out of the box.

@@ -20,7 +20,7 @@
   </defs>
 
   <rect width="1120" height="260" rx="18" fill="url(#bg)"/>
-  <text x="36" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">youtube-frame-analyzer-skill  &#x2014;  Multimodal Video Analysis Pipeline</text>
+  <text x="36" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">yt-vid-analyze  &#x2014;  Multimodal Video Analysis Pipeline</text>
   <text x="36" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#94a3b8">Adaptive frame sampling + objective FFmpeg metrics + aligned transcript for Claude Code, Codex &amp; Antigravity</text>
 
   <!-- Step 1 -->
