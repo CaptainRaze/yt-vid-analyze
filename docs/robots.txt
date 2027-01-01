@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://captainraze.github.io/youtube-frame-analyzer-skill/sitemap.xml

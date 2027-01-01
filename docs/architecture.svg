@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 260" width="1120" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">YouTube Frame-by-Frame Analyzer Pipeline</title>
+  <desc id="desc">Flow diagram showing a YouTube video or Short passing through yt-dlp and FFmpeg metric extraction, adaptive frame sampling into labeled contact sheets, multimodal analysis in Claude Code, Codex, or Antigravity, and final retention and growth report output.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#131c33"/>
+    </linearGradient>
+    <linearGradient id="accent1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="accent2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="260" rx="18" fill="url(#bg)"/>
+  <text x="36" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">youtube-frame-analyzer-skill  &#x2014;  Multimodal Video Analysis Pipeline</text>
+  <text x="36" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#94a3b8">Adaptive frame sampling + objective FFmpeg metrics + aligned transcript for Claude Code, Codex &amp; Antigravity</text>
+
+  <!-- Step 1 -->
+  <rect x="36" y="92" width="184" height="128" rx="12" fill="#172038" stroke="#f43f5e" stroke-width="1.5"/>
+  <rect x="36" y="92" width="184" height="6" rx="3" fill="url(#accent1)"/>
+  <text x="54" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#fb7185">STEP 1 &#x2022; INGEST</text>
+  <text x="54" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">YouTube / Local</text>
+  <text x="54" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">Videos, Shorts, .mp4</text>
+  <text x="54" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#94a3b8">Metadata + captions</text>
+  <text x="54" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">yt-dlp / Whisper opt.</text>
+
+  <line x1="224" y1="156" x2="254" y2="156" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <rect x="260" y="92" width="188" height="128" rx="12" fill="#172038" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="260" y="92" width="188" height="6" rx="3" fill="#f59e0b"/>
+  <text x="278" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#fbbf24">STEP 2 &#x2022; METRICS</text>
+  <text x="278" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">FFmpeg Signals</text>
+  <text x="278" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">Scene cuts, ASL, CPM</text>
+  <text x="278" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#94a3b8">Dead air &amp; LUFS peak</text>
+  <text x="278" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">Hook &amp; overall WPM</text>
+
+  <line x1="452" y1="156" x2="482" y2="156" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <rect x="488" y="92" width="194" height="128" rx="12" fill="#172038" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="488" y="92" width="194" height="6" rx="3" fill="#38bdf8"/>
+  <text x="506" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#38bdf8">STEP 3 &#x2022; FRAMES</text>
+  <text x="506" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">Contact Sheets</text>
+  <text x="506" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">Dense hook + cuts</text>
+  <text x="506" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#94a3b8">END&#x2192;START loop strip</text>
+  <text x="506" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">+ micro-frame zoom</text>
+
+  <line x1="686" y1="156" x2="716" y2="156" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 4 -->
+  <rect x="722" y="92" width="174" height="128" rx="12" fill="#172038" stroke="#8b5cf6" stroke-width="1.5"/>
+  <rect x="722" y="92" width="174" height="6" rx="3" fill="#8b5cf6"/>
+  <text x="740" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#a78bfa">STEP 4 &#x2022; AI AGENT</text>
+  <text x="740" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">Visual Critique</text>
+  <text x="740" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">Claude Code, Codex</text>
+  <text x="740" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#94a3b8">&amp; Antigravity</text>
+  <text x="740" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">timeline.md + images</text>
+
+  <line x1="900" y1="156" x2="930" y2="156" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 5 -->
+  <rect x="936" y="92" width="148" height="128" rx="12" fill="#172038" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="936" y="92" width="148" height="6" rx="3" fill="url(#accent2)"/>
+  <text x="954" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#34d399">OUTPUT</text>
+  <text x="954" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">Growth Plan</text>
+  <text x="954" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">Why it works</text>
+  <text x="954" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#94a3b8">3 hook rewrites</text>
+  <text x="954" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b">How to get views</text>
+</svg>

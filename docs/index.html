@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Frame-by-Frame Analyzer Skill — AI Agent Skill for Claude Code, Codex &amp; Antigravity</title>
+  <meta name="description" content="Open-source AI agent skill for Claude Code, OpenAI Codex, and Google Antigravity that analyzes any YouTube video or Short frame by frame from hook to end — explaining why it works and how to get more views.">
+  <meta name="keywords" content="youtube frame by frame analyzer, youtube shorts analyzer ai, claude code youtube skill, codex video analysis skill, antigravity skill, retention analysis, ffmpeg contact sheets, yt-dlp, youtube growth tool">
+  <meta name="author" content="Captain Raze">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://captainraze.github.io/youtube-frame-analyzer-skill/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YouTube Frame-by-Frame Analyzer Skill for AI Agents">
+  <meta property="og:description" content="Analyze any YouTube video or Short frame by frame — hook to end — in Claude Code, Codex, or Antigravity to see why it works and how to get more views.">
+  <meta property="og:url" content="https://captainraze.github.io/youtube-frame-analyzer-skill/">
+  <meta property="og:image" content="https://captainraze.github.io/youtube-frame-analyzer-skill/architecture.svg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YouTube Frame-by-Frame Analyzer Skill for AI Agents">
+  <meta name="twitter:description" content="Adaptive frame sampling, FFmpeg pacing/audio metrics, Shorts loop strips &amp; retention coaching for Claude Code, Codex &amp; Antigravity.">
+
+  <!-- Structured Data: SoftwareSourceCode -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "youtube-frame-analyzer-skill",
+    "description": "AI agent skill for Claude Code, Codex, and Antigravity that analyzes any YouTube video or Short frame by frame from opening hook to ending loop, explaining why it works and how to get more views.",
+    "codeRepository": "https://github.com/CaptainRaze/youtube-frame-analyzer-skill",
+    "url": "https://captainraze.github.io/youtube-frame-analyzer-skill/",
+    "license": "https://opensource.org/licenses/MIT",
+    "programmingLanguage": ["Python", "Markdown"],
+    "runtimePlatform": "Claude Code, OpenAI Codex, Google Antigravity",
+    "author": {
+      "@type": "Person",
+      "name": "Captain Raze",
+      "url": "https://github.com/CaptainRaze"
+    },
+    "keywords": "YouTube frame-by-frame analyzer, YouTube Shorts analysis, AI agent skill, Claude Code, Codex, Antigravity, FFmpeg, yt-dlp, video retention analysis"
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can AI analyze YouTube Shorts frame by frame?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. youtube-frame-analyzer-skill detects vertical Shorts automatically, samples the 0-5s opening hook densely, captures hard cuts and ending frames, builds a side-by-side END-to-START loop check strip, and supports --every-frame zooming for exact inspection."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which AI coding agents support this skill?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It works natively with Claude Code, OpenAI Codex, and Google Antigravity using the open SKILL.md agent skills format."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need a GPU or paid video API?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Extraction, scene-cut detection, silence analysis, EBU R128 loudness metrics, and contact-sheet rendering run locally on CPU via ffmpeg, ffprobe, yt-dlp, and Pillow."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --pink: #f43f5e;
+      --cyan: #38bdf8;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #17203d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 20px 64px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header { padding: 64px 0 36px; text-align: center; }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #ffffff, #cbd5e1 60%, #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .subtitle {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: linear-gradient(90deg, var(--pink), var(--accent)); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .hero-img {
+      width: 100%;
+      margin: 28px 0 42px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    h2 { font-size: 1.55rem; margin: 44px 0 16px; letter-spacing: -0.015em; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #f8fafc; }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    pre {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin: 12px 0;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .faq-item h3 { font-size: 1rem; margin-bottom: 6px; color: #f8fafc; }
+    .faq-item p { font-size: 0.94rem; color: var(--muted); }
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="pill">Open-Source MIT Skill &bull; Claude Code &bull; Codex &bull; Antigravity</div>
+      <h1>YouTube Frame-by-Frame Analyzer Skill</h1>
+      <p class="subtitle">
+        Give any AI coding agent real eyes and engineering metrics on any YouTube video or Short — from Frame #1 and the opening hook through every cut, silence, and ending loop — to explain <strong>why it works</strong> and <strong>how to get more views</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/CaptainRaze/youtube-frame-analyzer-skill">View on GitHub</a>
+        <a class="btn btn-secondary" href="#install">Quick Install</a>
+      </div>
+    </header>
+
+    <img class="hero-img" src="./architecture.svg" alt="YouTube Frame-by-Frame Analyzer pipeline diagram showing ingestion, FFmpeg metrics, adaptive contact sheets, AI agent critique, and growth plan output.">
+
+    <section>
+      <h2>Why Creators &amp; AI Engineers Use It</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Adaptive Hook-to-End Sampling</h3>
+          <p>Densely samples the 0–5s hook (2 fps for Shorts), captures every hard scene cut, adds body heartbeats, and keeps contact sheets compact so AI agents never lose context.</p>
+        </div>
+        <div class="card">
+          <h3>Objective FFmpeg Metrics</h3>
+          <p>Computes exact Cuts Per Minute (CPM), Average Shot Length (ASL), dead-air silences, EBU R128 loudness (LUFS / peak dBTP), and hook vs. overall speaking pace (WPM).</p>
+        </div>
+        <div class="card">
+          <h3>Shorts Loop Continuity Strip</h3>
+          <p>Places the final 2 frames directly beside the opening 2 frames in <code>hook_loop_strip.jpg</code> so your AI agent audits seamless rewatch loops visually.</p>
+        </div>
+        <div class="card">
+          <h3>True Frame-by-Frame Zoom</h3>
+          <p>Need to inspect a 2-second viral hook or text pop? Run <code>extract_range.py --every-frame</code> to extract every native video frame into a high-res zoomed sheet.</p>
+        </div>
+        <div class="card">
+          <h3>Actionable View-Growth Playbook</h3>
+          <p>Delivers timestamped re-edit cuts, 3 rewritten hook alternatives, UI safe-zone checks, packaging upgrades, and a single-variable A/B test for the next upload.</p>
+        </div>
+        <div class="card">
+          <h3>Zero API Lock-In</h3>
+          <p>Runs locally on CPU with FFmpeg, <code>uv</code>, <code>yt-dlp</code>, and Pillow. Standard <code>SKILL.md</code> structure works cleanly across Claude Code, Codex, and Antigravity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Quick Install</h2>
+      <pre><code># Claude Code
+git clone https://github.com/CaptainRaze/youtube-frame-analyzer-skill ~/.claude/skills/youtube-frame-analyzer
+
+# OpenAI Codex
+git clone https://github.com/CaptainRaze/youtube-frame-analyzer-skill ~/.codex/skills/youtube-frame-analyzer
+
+# Google Antigravity
+git clone https://github.com/CaptainRaze/youtube-frame-analyzer-skill ~/.gemini/config/skills/youtube-frame-analyzer</code></pre>
+      <p style="color: var(--muted); font-size: 0.94rem;">
+        Then ask your agent: <em>&ldquo;Analyze this YouTube Short frame by frame from the hook to the end and tell me how to get more views: &lt;URL&gt;&rdquo;</em>
+      </p>
+    </section>
+
+    <section>
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Can AI analyze YouTube Shorts frame by frame?</h3>
+        <p>Yes. It auto-detects vertical Shorts, samples the opening hook densely, checks END &rarr; START loop continuity, and supports <code>--every-frame</code> zooming for exact frame-by-frame inspection.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Which AI coding agents support this skill?</h3>
+        <p>Claude Code, OpenAI Codex, and Google Antigravity — any multimodal agent that can execute Python scripts and inspect local image files.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do I need a GPU or paid video API?</h3>
+        <p>No. Everything runs locally on CPU via FFmpeg, FFprobe, yt-dlp, and Pillow. Local Whisper transcription is an optional fallback flag (<code>--whisper</code>).</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        MIT License &copy; 2027 <a href="https://github.com/CaptainRaze">Captain Raze</a> &bull;
+        <a href="https://github.com/CaptainRaze/youtube-frame-analyzer-skill">GitHub Repo</a> &bull;
+        <a href="https://github.com/CaptainRaze/reel-clipper-skill">reel-clipper-skill</a> &bull;
+        <a href="https://github.com/CaptainRaze/animated-shorts-skill">animated-shorts-skill</a> &bull;
+        <a href="https://github.com/CaptainRaze/youtube-automation-mcp">youtube-automation-mcp</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

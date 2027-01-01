@@ -1,0 +1,29 @@
+# Generated analysis outputs & media
+video_analysis/
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.m4v
+*.wav
+*.mp3
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local secrets
+.env
+.env.*
+cookies*.txt
